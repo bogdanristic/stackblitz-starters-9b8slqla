@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profitable Media — Onboarding OS Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#070b16;
+      --panel:rgba(255,255,255,0.06);
+      --panel2:rgba(255,255,255,0.08);
+      --stroke:rgba(255,255,255,0.10);
+      --text:rgba(255,255,255,0.92);
+      --muted:rgba(255,255,255,0.62);
+      --faint:rgba(255,255,255,0.40);
+
+      --brand:#74c0fc;
+      --brand2:#b197fc;
+      --good:#57e389;
+      --warn:#ffd43b;
+      --bad:#ff6b6b;
+
+      --shadow:0 18px 70px rgba(0,0,0,0.55);
+      --radius:16px;
+      --radius2:20px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 760px at 20% 0%, rgba(116,192,252,0.18), transparent 56%),
+        radial-gradient(1000px 700px at 82% 8%, rgba(177,151,252,0.14), transparent 56%),
+        radial-gradient(900px 900px at 50% 110%, rgba(87,227,137,0.10), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    b{font-weight:700}
+
+    .app{
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      min-height:100vh;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow:auto;
+      padding:18px;
+      border-right:1px solid var(--stroke);
+      background: rgba(0,0,0,0.20);
+      backdrop-filter: blur(10px);
+    }
+    .brandBox{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      padding:14px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:14px;
+    }
+    .mark{
+      width:14px;height:14px;border-radius:999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 0 4px rgba(116,192,252,0.10);
+      margin-top:4px;
+      flex:0 0 auto;
+    }
+    .brandBox h1{
+      margin:0;
+      font-size:14px;
+      letter-spacing:0.2px;
+      line-height:1.2;
+    }
+    .brandBox p{
+      margin:6px 0 0 0;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.4;
+    }
+
+    .nav{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:10px;
+    }
+    .nav button{
+      all:unset;
+      cursor:pointer;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid transparent;
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      transition:160ms ease;
+    }
+    .nav button:hover{
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border-color: rgba(255,255,255,0.06);
+    }
+    .nav button.active{
+      background: rgba(116,192,252,0.12);
+      border-color: rgba(116,192,252,0.22);
+      color: var(--text);
+    }
+    .pill{
+      font-size:11px;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      color: var(--faint);
+      white-space:nowrap;
+    }
+
+    .sideCard{
+      margin-top:14px;
+      padding:12px;
+      border-radius: var(--radius);
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,0.05);
+    }
+    .sideCard h3{
+      margin:0 0 8px 0;
+      font-size:12px;
+      text-transform: uppercase;
+      letter-spacing:0.2px;
+      color: var(--muted);
+      font-weight:700;
+    }
+    .sideRow{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:space-between;
+      padding:10px 0;
+      border-top:1px dashed rgba(255,255,255,0.10);
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.35;
+    }
+    .sideRow:first-of-type{border-top:none; padding-top:0}
+    .sideRow b{color:var(--text)}
+    .miniBtn{
+      border:none;
+      cursor:pointer;
+      padding:6px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.10);
+      color: var(--text);
+      font-weight:600;
+      transition:160ms ease;
+      white-space:nowrap;
+      font-size:12px;
+    }
+    .miniBtn:hover{background: rgba(255,255,255,0.12)}
+    .miniBtn.primary{
+      background: linear-gradient(135deg, rgba(116,192,252,0.22), rgba(177,151,252,0.18));
+      border-color: rgba(116,192,252,0.26);
+    }
+
+    /* Main */
+    .main{
+      padding:22px;
+      overflow:auto;
+    }
+    .topbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      align-items:flex-end;
+      justify-content:space-between;
+      margin-bottom:16px;
+    }
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      max-width: 900px;
+    }
+    .title h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.2px;
+    }
+    .title p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    label{
+      font-size:11px;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing:0.2px;
+      font-weight:700;
+    }
+    select, input[type="text"]{
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.22);
+      color: var(--text);
+      outline:none;
+      min-width: 200px;
+    }
+    select:focus, input:focus{
+      border-color: rgba(116,192,252,0.35);
+      box-shadow: 0 0 0 4px rgba(116,192,252,0.12);
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.10);
+      color: var(--text);
+      font-weight:700;
+      transition:160ms ease;
+    }
+    .btn:hover{background: rgba(255,255,255,0.12)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(116,192,252,0.22), rgba(177,151,252,0.18));
+      border-color: rgba(116,192,252,0.26);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap:14px;
+      align-items:start;
+    }
+
+    .card{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,0.05);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardHeader{
+      padding:14px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .cardHeader h3{
+      margin:0;
+      font-size:13px;
+      letter-spacing:0.2px;
+    }
+    .cardHeader p{
+      margin:6px 0 0 0;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.4;
+    }
+    .cardBody{padding:14px}
+
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:flex-end;
+      align-items:center;
+    }
+    .badge{
+      font-size:11px;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .badge.good{ border-color: rgba(87,227,137,0.25); background: rgba(87,227,137,0.08); color: rgba(225,255,238,0.90); }
+    .badge.warn{ border-color: rgba(255,212,59,0.25); background: rgba(255,212,59,0.08); color: rgba(255,244,210,0.92); }
+    .badge.brand{ border-color: rgba(116,192,252,0.25); background: rgba(116,192,252,0.08); color: rgba(220,245,255,0.92); }
+
+    .blocks{display:flex; flex-direction:column; gap:10px;}
+    .block{
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      background: rgba(0,0,0,0.18);
+      padding:12px;
+      cursor:pointer;
+      transition:160ms ease;
+    }
+    .block:hover{background: rgba(0,0,0,0.26);}
+    .blockTop{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .block h5{
+      margin:0;
+      font-size:13px;
+      line-height:1.3;
+    }
+    .block .desc{
+      margin-top:6px;
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.4;
+    }
+    .kvs{
+      margin-top:10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .kv{
+      font-size:11px;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+    .kv.key{ border-color: rgba(116,192,252,0.25); background: rgba(116,192,252,0.08); color: rgba(220,245,255,0.92); }
+    .kv.req{ border-color: rgba(87,227,137,0.25); background: rgba(87,227,137,0.08); color: rgba(225,255,238,0.92); }
+    .kv.warn{ border-color: rgba(255,212,59,0.25); background: rgba(255,212,59,0.08); color: rgba(255,244,210,0.92); }
+
+    .drawer{
+      margin-top:10px;
+      border-top:1px dashed rgba(255,255,255,0.10);
+      padding-top:10px;
+      display:none;
+    }
+    .drawer.show{display:block;}
+    .drawer .cols{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .drawer h6{
+      margin:0 0 8px 0;
+      font-size:11px;
+      text-transform: uppercase;
+      letter-spacing:0.2px;
+      color: var(--faint);
+      font-weight:800;
+    }
+    .list{
+      margin:0;
+      padding-left:18px;
+      color: var(--muted);
+      font-size:12px;
+      line-height:1.45;
+    }
+    .list li{margin:6px 0;}
+    .mono{
+      font-family: var(--mono);
+      color: rgba(255,255,255,0.80);
+      font-size:12px;
+    }
+
+    .diagramBox{
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      background: rgba(0,0,0,0.18);
+      padding:12px;
+      overflow:auto;
+    }
+
+    .infoGrid{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .infoItem{
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      background: rgba(0,0,0,0.18);
+      padding:12px;
+    }
+    .infoItem h4{
+      margin:0 0 6px 0;
+      font-size:13px;
+    }
+    .infoItem p{
+      margin:0;
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.45;
+    }
+    .infoItem .small{
+      margin-top:10px;
+      color: var(--faint);
+      font-size:12px;
+      line-height:1.5;
+    }
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .rule{
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      padding:10px;
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.45;
+    }
+
+    .view{display:none;}
+    .view.active{display:block;}
+
+    @media (max-width: 980px){
+      .app{grid-template-columns: 1fr;}
+      .sidebar{position:relative; height:auto;}
+      .grid{grid-template-columns: 1fr;}
+      select, input[type="text"]{min-width: 170px;}
+      .drawer .cols{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  /**
+   * ============================
+   *  EDIT THIS DATA (links etc.)
+   * ============================
+   */
+  const DATA = {
+    org: "Profitable Media",
+    osName: "Onboarding OS — System Dashboard",
+    masterDriveTrainingFolder: {
+      label: "Training Materials (Drive folder)",
+      url: "https://drive.google.com/drive/u/3/folders/1_R5ebpA2g0_XT9Ix9j_kbPSgZO8k_L-7"
+    },
+
+    artifacts: [
+      {
+        id:"raci",
+        name:"RACI (Role Ownership Matrix)",
+        purpose:"Defines who owns which onboarding actions and ensures onboarding can run without ambiguity.",
+        introduced:"Phase 0 (Preboarding)",
+        usedBy:["HM","SB","OC","OM"],
+        requiredInputs:["Role-specific RACI exists (or universal baseline)"],
+        outputs:["Clear owner per action", "Calendar built from responsibilities", "No floating tasks"],
+        links:[
+          {label:"Slab — RACI Page", url:"#"},
+          {label:"Template / Doc", url:"#"}
+        ],
+        howItWorks:[
+          "Use RACI as the source of truth for responsibilities per phase.",
+          "Convert RACI into a 21-day schedule: map actions to day windows + assign owners.",
+          "If anything is unclear → resolve in RACI first."
+        ],
+        examples:[
+          "‘Create Jira epic’ → R=OC, A=HM, C=SB, I=NH.",
+          "‘Assign Senior Buddy’ → R=HM, A=HM, I=SB+NH."
+        ]
+      },
+      {
+        id:"execution",
+        name:"Execution Tracker",
+        purpose:"Daily evidence of real work + learning. Without it, onboarding becomes ‘vibes’ and cannot be evaluated.",
+        introduced:"Day 1",
+        usedBy:["NH","SB","HM"],
+        requiredInputs:["Tracker link pinned in Slack", "NH knows how to log outputs + links"],
+        outputs:["Daily progress record", "Linked deliverables", "Signal for Gate Reviews"],
+        links:[
+          {label:"Tracker (Sheet)", url:"#"},
+          {label:"SOP — Execution Tracker", url:"#"}
+        ],
+        howItWorks:[
+          "NH logs daily: tasks → outputs → links → blockers → next step.",
+          "SB reviews daily for reality: what was autonomous vs assisted.",
+          "HM reviews patterns (quality + ownership), not micro-tasks."
+        ],
+        examples:[
+          "Logged: ‘Set up Hubstaff schedule’ → link to evidence → status DONE.",
+          "Logged: ‘Draft client response’ → link to doc → SB feedback summary."
+        ]
+      },
+      {
+        id:"confusion",
+        name:"Confusion Log",
+        purpose:"Captures unclear areas and blockers as structured signals. Improves the OS and prevents repeated mistakes.",
+        introduced:"Day 1",
+        usedBy:["NH","SB","HM","OC"],
+        requiredInputs:["Confusion Log link accessible to NH/SB/HM"],
+        outputs:["Themes for training", "System gaps surfaced", "Gate Review input"],
+        links:[
+          {label:"Confusion Log (Doc/Sheet)", url:"#"},
+          {label:"SOP — Confusion Log", url:"#"}
+        ],
+        howItWorks:[
+          "NH logs confusion the moment it appears (not end-of-week).",
+          "SB converts confusion into repeatable clarity (docs + recordings).",
+          "HM detects patterns: unclear SOPs, missing links, unclear ownership."
+        ],
+        examples:[
+          "‘Where do training call recordings live?’ → answered with Drive path + Slab rule.",
+          "‘When do I escalate vs ask SB?’ → clarified with escalation rules."
+        ]
+      },
+      {
+        id:"gates",
+        name:"Gate Reviews",
+        purpose:"Mandatory decision checkpoints: evidence → autonomy boundaries → Plan of Record updates.",
+        introduced:"Gate 1 (Day 5–7) and ongoing",
+        usedBy:["HM","SB","OM","OC"],
+        requiredInputs:["Execution Tracker", "Confusion Log", "Plan of Record links"],
+        outputs:["Autonomy map", "Strengths/risks", "Decision state", "Updated Plan of Record"],
+        links:[
+          {label:"SOP — Gate Reviews", url:"#"},
+          {label:"Gate Templates", url:"#"}
+        ],
+        howItWorks:[
+          "Gate meeting is short; written Gate output doc is the deliverable.",
+          "If evidence is missing → gate becomes a data-missing gate with corrective action.",
+          "Decisions: Proceed / Proceed w Constraints / Pause & Correct / Exit."
+        ],
+        examples:[
+          "Gate 1: ‘Proceed with constraints’ + defined scope for next phase.",
+          "Gate 30: ‘Proceed’ + reduce SB check-ins."
+        ]
+      },
+      {
+        id:"por",
+        name:"Plan of Record (PoR)",
+        purpose:"Operational plan that sequences training + execution + evidence + decisions with live links.",
+        introduced:"Phase 0 (created) and updated at every Gate",
+        usedBy:["HM","SB","NH","OC"],
+        requiredInputs:["Role RACI", "Gate decisions", "Live links to tools/docs"],
+        outputs:["Single plan for next phase", "Training/execution sequencing", "Auditability"],
+        links:[
+          {label:"PoR Template", url:"#"},
+          {label:"PoR Example", url:"#"}
+        ],
+        howItWorks:[
+          "PoR starts before Day 1 with live links: trackers, logs, calls, Jira epic, Slack channels.",
+          "SB + HM align early plan: what gets taught + executed + validated.",
+          "After each gate, PoR updates reflect autonomy boundaries."
+        ],
+        examples:[
+          "Week 1: guided tasks + recordings stored → summaries in Juma.",
+          "Week 2: controlled autonomy tasks → validation checklist."
+        ]
+      },
+      {
+        id:"trainingPipeline",
+        name:"Training Pipeline (Fathom → Drive → Juma)",
+        purpose:"Turns live teaching into reusable training assets for the role + company.",
+        introduced:"Day 1",
+        usedBy:["SB","NH","OC","HM"],
+        requiredInputs:["Fathom recording enabled", "Drive folder structure", "Juma project for summaries"],
+        outputs:["Recorded calls", "Summaries", "Role training materials", "Reduced future onboarding load"],
+        links:[
+          {label:"Training Materials (Drive folder)", url:"https://drive.google.com/drive/u/3/folders/1_R5ebpA2g0_XT9Ix9j_kbPSgZO8k_L-7"},
+          {label:"Juma Project (Training)", url:"#"},
+          {label:"Recording SOP (Fathom)", url:"#"}
+        ],
+        howItWorks:[
+          "Every SB↔NH teaching session must be recorded in Fathom.",
+          "Store recording in Drive: /02_Hires/.../Calls/Training",
+          "Juma ingests the call → produces summary + training notes."
+        ],
+        examples:[
+          "Tool walkthrough call → stored → Juma summary becomes role guide.",
+          "Gate prep call → summary supports autonomy mapping."
+        ]
+      }
+    ],
+
+    phases: [
+      { id:"p0", name:"Phase 0 — Preboarding / Day-0 Setup", window:"Before Day 1", goal:"Definition of Ready: access works, PoR links live, tracker/log/calendar ready, calls scheduled, Jira epic created." },
+      { id:"p1", name:"Phase 1 — Day 1 Kickoff + Hand-off", window:"Day 1", goal:"NH becomes operational: tools + cadence + tracking started." },
+      { id:"p2", name:"Phase 2 — Days 2–14 Coaching + Evidence", window:"Days 2–14", goal:"Evidence builds daily through Execution Tracker + Confusion Log; SB coaching turns confusion into competence." },
+      { id:"g1", name:"Gate 1 — Initial Contribution Readiness", window:"Day 5–7", goal:"HM writes autonomy boundaries + weaknesses + management note. Decision: proceed/constraints/pause/exit." },
+      { id:"p3", name:"Phase 3 — Days 15–30 Partial Ownership Ramp", window:"Days 15–30", goal:"Less hand-holding; NH owns a slice with controlled autonomy." },
+      { id:"g30", name:"Gate 30 — Partial Ownership Attainment", window:"Day 30 ± 3", goal:"Confirm ownership of a slice with low support." },
+      { id:"p4", name:"Phase 4 — Days 31–90 Autonomy + System Ownership", window:"Days 31–90", goal:"NH owns outcomes; training becomes validation; fewer escalations." },
+      { id:"g90", name:"Gate 90 — Full Autonomy", window:"Day 90 ± 7", goal:"Confirm full autonomy and consistent outcome ownership." }
+    ],
+
+    roles: [
+      { id:"NH", name:"New Hire (NH)", primary:"Execute + log evidence", uses:["execution","confusion","por","trainingPipeline"] },
+      { id:"SB", name:"Senior Buddy (SB)", primary:"Coach + unblock + validate reality", uses:["execution","confusion","por","trainingPipeline","raci"] },
+      { id:"HM", name:"Hiring Manager (HM)", primary:"Standards + decisions + autonomy boundaries", uses:["gates","por","execution","confusion","raci"] },
+      { id:"OC", name:"Ops Coordinator (OC)", primary:"Admin hygiene + system integrity", uses:["raci","por","trainingPipeline","confusion"] },
+      { id:"OM", name:"Ops Manager (OM)", primary:"Governance + escalations + system improvement", uses:["gates","raci","por"] }
+    ],
+
+    masterLinks: [
+      { group:"Core OS", items:[
+        { label:"Onboarding OS — Master Index (Slab)", url:"#"},
+        { label:"Administrative Onboarding SOP (Slab)", url:"#"},
+        { label:"Onboarding 2026 — Master Links Index (Slab)", url:"#"},
+      ]},
+      { group:"Artifacts", items:[
+        { label:"RACI (Universal + role variants)", url:"#"},
+        { label:"Execution Tracker SOP + Sheet", url:"#"},
+        { label:"Confusion Log SOP + Log", url:"#"},
+        { label:"Gate Reviews SOP + Templates", url:"#"},
+        { label:"Plan of Record Template + Example", url:"#"},
+      ]},
+      { group:"Training Storage", items:[
+        { label:"Training Materials (Drive folder)", url:"https://drive.google.com/drive/u/3/folders/1_R5ebpA2g0_XT9Ix9j_kbPSgZO8k_L-7" },
+        { label:"/02_Hires/.../Calls/Training (folder rule)", url:"#"},
+        { label:"Juma Project — Training Summaries", url:"#"},
+      ]}
+    ],
+
+    escalationRules: [
+      "2+ consecutive days with no Execution Tracker updates.",
+      "Repeated confusion theme with no improvement (same thing repeats).",
+      "Outputs missing or unverifiable (no links / no artifacts).",
+      "SB signal: ‘They can’t operate without me.’",
+      "Behavior issues: reliability, communication, attitude."
+    ]
+  };
+</script>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brandBox">
+      <div class="mark"></div>
+      <div>
+        <h1 id="brandTitle">Onboarding OS — System Dashboard</h1>
+        <p id="brandSub">Single-page internal map of how onboarding works.</p>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="active" data-view="view_map"><span>System Map</span><span class="pill">overview</span></button>
+      <button data-view="view_artifacts"><span>Artifacts</span><span class="pill" id="pillArtifacts">—</span></button>
+      <button data-view="view_roles"><span>Role Views</span><span class="pill">who uses what</span></button>
+      <button data-view="view_phases"><span>Phases & Gates</span><span class="pill">timeline</span></button>
+      <button data-view="view_links"><span>Master Links</span><span class="pill">index</span></button>
+    </div>
+
+    <div class="sideCard">
+      <h3>How to read this</h3>
+      <div class="sideRow"><div><b>Artifacts</b><br><span class="muted">Tools + documents that run onboarding.</span></div></div>
+      <div class="sideRow"><div><b>Evidence</b><br><span class="muted">Trackers/logs/links that prove reality.</span></div></div>
+      <div class="sideRow"><div><b>Decisions</b><br><span class="muted">Gates produce autonomy boundaries + PoR updates.</span></div></div>
+      <div class="sideRow" style="justify-content:flex-start; gap:10px;">
+        <button class="miniBtn primary" id="btnExpandAll">Expand all</button>
+        <button class="miniBtn" id="btnCollapseAll">Collapse</button>
+      </div>
+    </div>
+
+    <div class="sideCard">
+      <h3>Escalation triggers</h3>
+      <div class="sideRow" style="border-top:none; padding-top:0;">
+        <div id="escalationSidebar"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="title">
+        <h2 id="pageTitle">System Map</h2>
+        <p id="pageSubtitle">Interactive map of onboarding: artifacts, evidence, training pipeline, and decisions.</p>
+      </div>
+
+      <div class="controls">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label for="roleSelect">Focus role</label>
+          <select id="roleSelect"></select>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label for="search">Search</label>
+          <input id="search" type="text" placeholder="Try: Gate, PoR, Fathom, evidence..." />
+        </div>
+        <button class="btn primary" id="btnFocusRole">Highlight role usage</button>
+        <button class="btn" id="btnClearFocus">Clear</button>
+      </div>
+    </div>
+
+    <!-- VIEW: System Map -->
+    <section id="view_map" class="view active">
+      <div class="grid">
+        <div class="card">
+          <div class="cardHeader">
+            <div>
+              <h3>Onboarding OS — Full System Map</h3>
+              <p>Click nodes to jump to the matching artifact (and auto-expand it).</p>
+            </div>
+            <div class="badges">
+              <span class="badge brand">System-level</span>
+              <span class="badge good">Evidence-driven</span>
+              <span class="badge warn">Gate-controlled</span>
+            </div>
+          </div>
+          <div class="cardBody">
+            <div class="diagramBox" id="diagramBox"></div>
+            <div class="svgHint" id="svgHint"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardHeader">
+            <div>
+              <h3>Operating Principles</h3>
+              <p>Rules that remove ambiguity and enforce OS behavior.</p>
+            </div>
+            <div class="badges">
+              <span class="badge brand" id="focusBadge">Focus: None</span>
+            </div>
+          </div>
+          <div class="cardBody">
+            <div class="infoGrid">
+              <div class="infoItem">
+                <h4>System of Truth</h4>
+                <p><b>Slab</b> = process + rules + templates. <b>Trackers/Logs</b> = evidence. <b>Slack</b> = execution + escalation.</p>
+                <div class="small">If you are stuck: (1) Slab → (2) Tracker/Log → (3) Slack.</div>
+              </div>
+
+              <div class="infoItem">
+                <h4>Evidence-first Onboarding</h4>
+                <p>Onboarding is only real if evidence exists: Execution Tracker entries, Confusion Log themes, and linked outputs.</p>
+                <div class="twoCol">
+                  <div class="rule"><b>Execution Tracker</b><br>proves reality daily.</div>
+                  <div class="rule"><b>Confusion Log</b><br>reveals learning gaps + system holes.</div>
+                </div>
+              </div>
+
+              <div class="infoItem">
+                <h4>Training Pipeline</h4>
+                <p>Every SB↔NH teaching moment is recorded via <b>Fathom</b>, stored in Drive, summarized via <b>Juma</b>.</p>
+                <div class="small">
+                  Storage: <a id="driveLinkTop" target="_blank" rel="noopener">Drive folder</a>
+                </div>
+              </div>
+
+              <div class="infoItem">
+                <h4>Escalation (fast intervention)</h4>
+                <p>Escalate early when signals show execution is breaking.</p>
+                <div class="small" id="escalationMain"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;" class="card">
+        <div class="cardHeader">
+          <div>
+            <h3>Artifacts (click to expand)</h3>
+            <p>This is the backbone of the OS. Each artifact has a strict function.</p>
+          </div>
+          <div class="badges">
+            <span class="badge" id="badgeCount">—</span>
+          </div>
+        </div>
+        <div class="cardBody">
+          <div class="blocks" id="artifactBlocks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Artifacts -->
+    <section id="view_artifacts" class="view">
+      <div class="card">
+        <div class="cardHeader">
+          <div>
+            <h3>Artifacts Library</h3>
+            <p>Operational definitions and usage patterns for every onboarding component.</p>
+          </div>
+          <div class="badges">
+            <span class="badge brand">Reference</span>
+            <span class="badge good">Operational</span>
+          </div>
+        </div>
+        <div class="cardBody">
+          <div class="blocks" id="artifactBlocksFull"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Roles -->
+    <section id="view_roles" class="view">
+      <div class="grid">
+        <div class="card">
+          <div class="cardHeader">
+            <div>
+              <h3>Role Views (who uses what)</h3>
+              <p>Select a role to see required artifacts and “success behavior”.</p>
+            </div>
+            <div class="badges">
+              <span class="badge brand" id="roleBadge">Role: —</span>
+            </div>
+          </div>
+          <div class="cardBody">
+            <div class="blocks" id="roleBlocks"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardHeader">
+            <div>
+              <h3>Role Operating Instructions</h3>
+              <p>Short, strict behavior expectations per role.</p>
+            </div>
+          </div>
+          <div class="cardBody">
+            <div class="infoGrid" id="roleInstructions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Phases -->
+    <section id="view_phases" class="view">
+      <div class="card">
+        <div class="cardHeader">
+          <div>
+            <h3>Phases & Gates (universal backbone)</h3>
+            <p>High-level backbone for sequencing artifacts + decisions.</p>
+          </div>
+          <div class="badges">
+            <span class="badge warn">Gates control outcomes</span>
+          </div>
+        </div>
+        <div class="cardBody">
+          <div class="blocks" id="phaseBlocks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Links -->
+    <section id="view_links" class="view">
+      <div class="grid">
+        <div class="card">
+          <div class="cardHeader">
+            <div>
+              <h3>Master Links Index</h3>
+              <p>Central index of Slab/Docs/Trackers/Training storage.</p>
+            </div>
+            <div class="badges">
+              <span class="badge brand">Single source of truth</span>
+            </div>
+          </div>
+          <div class="cardBody" id="linksIndex"></div>
+        </div>
+
+        <div class="card">
+          <div class="cardHeader">
+            <div>
+              <h3>Storage Rules</h3>
+              <p>Recorded teaching becomes reusable training assets.</p>
+            </div>
+          </div>
+          <div class="cardBody" id="storageRules"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Helpers
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+  // Views
+  const viewButtons = $$(".nav button");
+  const views = $$(".view");
+
+  function setView(id){
+    views.forEach(v => v.classList.toggle("active", v.id === id));
+    viewButtons.forEach(b => b.classList.toggle("active", b.dataset.view === id));
+
+    const titleMap = {
+      view_map: ["System Map", "A single visual + artifact library showing how onboarding works end-to-end."],
+      view_artifacts: ["Artifacts", "Operational definitions and usage patterns for every onboarding component."],
+      view_roles: ["Role Views", "What each role must do inside the OS (and what artifacts they must use)."],
+      view_phases: ["Phases & Gates", "Universal backbone for sequencing decisions + evidence."],
+      view_links: ["Master Links", "Central index of Slab/Docs/Trackers/Training storage."],
+    };
+    const [t, s] = titleMap[id] || ["Onboarding OS", ""];
+    $("#pageTitle").textContent = t;
+    $("#pageSubtitle").textContent = s;
+  }
+  viewButtons.forEach(btn => btn.addEventListener("click", () => setView(btn.dataset.view)));
+
+  // Sidebar header
+  $("#brandTitle").textContent = DATA.osName;
+  $("#brandSub").textContent = `Single-page internal map of how onboarding works at ${DATA.org}.`;
+  $("#pillArtifacts").textContent = `${DATA.artifacts.length} items`;
+
+  // Role selector
+  const roleSelect = $("#roleSelect");
+  DATA.roles.forEach(r => {
+    const opt = document.createElement("option");
+    opt.value = r.id;
+    opt.textContent = r.name;
+    roleSelect.appendChild(opt);
+  });
+  roleSelect.value = "HM";
+
+  // Escalations injection
+  function renderEscalations(){
+    const ul = document.createElement("ul");
+    ul.style.margin = "8px 0 0 0";
+    ul.style.paddingLeft = "18px";
+    ul.style.color = "rgba(255,255,255,0.62)";
+    DATA.escalationRules.forEach(r=>{
+      const li = document.createElement("li");
+      li.textContent = r;
+      li.style.margin="6px 0";
+      ul.appendChild(li);
+    });
+
+    $("#escalationMain").innerHTML = "";
+    $("#escalationMain").appendChild(ul.cloneNode(true));
+
+    $("#escalationSidebar").innerHTML = "";
+    $("#escalationSidebar").appendChild(ul);
+  }
+
+  // Drive link injection
+  $("#driveLinkTop").textContent = DATA.masterDriveTrainingFolder.label;
+  $("#driveLinkTop").href = DATA.masterDriveTrainingFolder.url;
+
+  // Artifact blocks
+  function artifactBlock(artifact){
+    const usedBy = artifact.usedBy.map(x => `<span class="kv key">${x}</span>`).join("");
+    const links = (artifact.links || []).map(l => `<li><a href="${l.url}" target="_blank" rel="noopener">${l.label}</a></li>`).join("");
+    const how = (artifact.howItWorks || []).map(x => `<li>${x}</li>`).join("");
+    const ex = (artifact.examples || []).map(x => `<li>${x}</li>`).join("");
+    const req = (artifact.requiredInputs || []).map(x => `<li>${x}</li>`).join("");
+    const out = (artifact.outputs || []).map(x => `<li>${x}</li>`).join("");
+
+    const el = document.createElement("div");
+    el.className = "block";
+    el.dataset.search = (artifact.name + " " + artifact.purpose + " " + (artifact.howItWorks||[]).join(" ")).toLowerCase();
+    el.dataset.artifact = artifact.id;
+
+    el.innerHTML = `
+      <div class="blockTop">
+        <div>
+          <h5>${artifact.name}</h5>
+          <div class="desc">${artifact.purpose}</div>
+          <div class="kvs">
+            <span class="kv req">Introduced: ${artifact.introduced}</span>
+            <span class="kv">Used by:</span>
+            ${usedBy}
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge brand">${artifact.id}</span>
+          ${artifact.id === "gates" ? `<span class="badge warn">Decision</span>` : ""}
+          ${artifact.id === "execution" || artifact.id === "confusion" ? `<span class="badge good">Evidence</span>` : ""}
+        </div>
+      </div>
+
+      <div class="drawer">
+        <div class="cols">
+          <div>
+            <h6>Required inputs</h6>
+            <ul class="list">${req || `<li>(define per role)</li>`}</ul>
+            <h6 style="margin-top:12px;">Outputs</h6>
+            <ul class="list">${out || `<li>(define expected outputs)</li>`}</ul>
+          </div>
+          <div>
+            <h6>How it works</h6>
+            <ul class="list">${how || `<li>(add operating steps)</li>`}</ul>
+            <h6 style="margin-top:12px;">Examples</h6>
+            <ul class="list">${ex || `<li>(add examples)</li>`}</ul>
+          </div>
+        </div>
+        <h6 style="margin-top:12px;">Links</h6>
+        <ul class="list">${links || `<li>(add Slab + templates + sheets)</li>`}</ul>
+      </div>
+    `;
+
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      el.querySelector(".drawer").classList.toggle("show");
+    });
+
+    return el;
+  }
+
+  function renderArtifacts(){
+    const compact = $("#artifactBlocks");
+    const full = $("#artifactBlocksFull");
+    compact.innerHTML = "";
+    full.innerHTML = "";
+    DATA.artifacts.forEach(a => {
+      compact.appendChild(artifactBlock(a));
+      full.appendChild(artifactBlock(a));
+    });
+    $("#badgeCount").textContent = `${DATA.artifacts.length} artifacts`;
+  }
+
+  // Phases
+  function phaseBlock(phase){
+    const el = document.createElement("div");
+    el.className = "block";
+    el.dataset.search = (phase.name + " " + phase.goal).toLowerCase();
+
+    const phaseArtifacts = {
+      p0:["raci","por"],
+      p1:["execution","confusion","trainingPipeline","por"],
+      p2:["execution","confusion","trainingPipeline"],
+      g1:["gates","por","execution","confusion"],
+      p3:["execution","confusion","por"],
+      g30:["gates","por","execution","confusion"],
+      p4:["execution","confusion","por"],
+      g90:["gates","por","execution","confusion"],
+    }[phase.id] || [];
+
+    const chips = phaseArtifacts.map(id=>{
+      const a = DATA.artifacts.find(x=>x.id===id);
+      return `<span class="kv key">${a ? a.name : id}</span>`;
+    }).join("");
+
+    el.innerHTML = `
+      <div class="blockTop">
+        <div>
+          <h5>${phase.name}</h5>
+          <div class="desc"><span class="mono">${phase.window}</span> · ${phase.goal}</div>
+          <div class="kvs">
+            <span class="kv">Primary artifacts:</span>
+            ${chips || `<span class="kv warn">define mapping</span>`}
+          </div>
+        </div>
+        <div class="badges">
+          ${phase.id.startsWith("g") ? `<span class="badge warn">Gate</span>` : `<span class="badge good">Phase</span>`}
+          <span class="badge">${phase.id.toUpperCase()}</span>
+        </div>
+      </div>
+      <div class="drawer">
+        <div class="cols">
+          <div>
+            <h6>What success looks like</h6>
+            <ul class="list">
+              ${phase.id.startsWith("g")
+                ? `<li>Written decision exists (Gate doc) with autonomy map.</li>
+                   <li>Evidence links exist (tracker + log + outputs).</li>
+                   <li>Plan of Record updated for next phase.</li>`
+                : `<li>Artifacts introduced on time.</li>
+                   <li>Evidence produced continuously.</li>
+                   <li>Escalation used early when signals appear.</li>`
+              }
+            </ul>
+          </div>
+          <div>
+            <h6>Common failure modes</h6>
+            <ul class="list">
+              <li>Missing links / missing evidence.</li>
+              <li>“Learning” without outputs.</li>
+              <li>No recorded training → OS doesn’t improve.</li>
+              <li>Gate skipped → decisions become vague.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      el.querySelector(".drawer").classList.toggle("show");
+    });
+    return el;
+  }
+
+  function renderPhases(){
+    const host = $("#phaseBlocks");
+    host.innerHTML = "";
+    DATA.phases.forEach(p => host.appendChild(phaseBlock(p)));
+  }
+
+  // Roles view
+  function renderRoles(){
+    const roleHost = $("#roleBlocks");
+    const instrHost = $("#roleInstructions");
+    roleHost.innerHTML = "";
+    instrHost.innerHTML = "";
+
+    const roleId = roleSelect.value;
+    const role = DATA.roles.find(r => r.id === roleId);
+    $("#roleBadge").textContent = `Role: ${role?.name || roleId}`;
+
+    (role?.uses || []).forEach(aid => {
+      const a = DATA.artifacts.find(x => x.id === aid);
+      if(a) roleHost.appendChild(artifactBlock(a));
+    });
+
+    const instructions = {
+      NH: [
+        {t:"Your job", p:"Execute real work and log evidence daily. Don’t ‘learn silently’. Every day produces outputs + links."},
+        {t:"Non-negotiables", p:"Use Execution Tracker + Confusion Log from Day 1. Ask SB early. Keep links clean."},
+        {t:"Training behavior", p:"Every SB teaching moment: confirm it’s recorded (Fathom), stored (Drive), and summarized (Juma)."}
+      ],
+      SB: [
+        {t:"Your job", p:"Coach execution into competence. Remove blockers. Validate what was autonomous vs assisted."},
+        {t:"Non-negotiables", p:"Daily review Execution Tracker. Convert Confusion Log into repeatable clarity (docs + recordings)."},
+        {t:"Training pipeline", p:"Record SB↔NH sessions (Fathom), store in Drive, push to Juma summaries."}
+      ],
+      HM: [
+        {t:"Your job", p:"Set standards, define autonomy boundaries, and make evidence-based decisions at Gates."},
+        {t:"Non-negotiables", p:"No ‘vibes’. If evidence is missing, OS is blocked → fix evidence first."},
+        {t:"Gate outputs", p:"Every gate produces autonomy map + risks + decision + updated Plan of Record."}
+      ],
+      OC: [
+        {t:"Your job", p:"Keep onboarding operationally unblocked. Ensure links, access, storage and OS hygiene are correct."},
+        {t:"Non-negotiables", p:"Definition of Ready before Day 1: access works, PoR links live, trackers/logs ready, calls scheduled, Jira epic created."},
+        {t:"Training storage", p:"Enforce storage rules: recordings in /02_Hires/.../Calls/Training + Juma summaries linked."}
+      ],
+      OM: [
+        {t:"Your job", p:"Governance + escalations + system improvement."},
+        {t:"Non-negotiables", p:"Intervene on signals: missing evidence, repeated confusion, dependency, behavior issues."},
+        {t:"System upgrades", p:"Turn repeated Confusion Log themes into better Slab docs + training assets."}
+      ]
+    }[roleId] || [];
+
+    instructions.forEach(x => {
+      const card = document.createElement("div");
+      card.className = "infoItem";
+      card.innerHTML = `<h4>${x.t}</h4><p>${x.p}</p>`;
+      instrHost.appendChild(card);
+    });
+  }
+
+  // Links index
+  function renderLinks(){
+    const host = $("#linksIndex");
+    host.innerHTML = "";
+    DATA.masterLinks.forEach(section => {
+      const box = document.createElement("div");
+      box.className = "infoItem";
+      box.innerHTML = `
+        <h4>${section.group}</h4>
+        <div class="small">
+          <ul style="margin:8px 0 0 0; padding-left:18px; color: rgba(255,255,255,0.62);">
+            ${section.items.map(i => `<li><a href="${i.url}" target="_blank" rel="noopener">${i.label}</a></li>`).join("")}
+          </ul>
+        </div>
+      `;
+      host.appendChild(box);
+    });
+
+    const storage = $("#storageRules");
+    storage.innerHTML = `
+      <div class="infoItem">
+        <h4>Training storage</h4>
+        <p>
+          All SB↔NH teaching calls must be recorded via Fathom and stored under:<br>
+          <span class="mono">/02_Hires/&lt;Role&gt;/&lt;Name&gt;/Calls/Training</span>
+        </p>
+        <div class="small">
+          Main folder: <a href="${DATA.masterDriveTrainingFolder.url}" target="_blank" rel="noopener">${DATA.masterDriveTrainingFolder.label}</a>
+        </div>
+      </div>
+      <div class="infoItem" style="margin-top:12px;">
+        <h4>Juma ingestion</h4>
+        <p>Every training call is added to the Juma Training Project for summarization. Summary becomes role training material.</p>
+        <div class="small"><a href="#" target="_blank" rel="noopener">Juma Project — Training</a></div>
+      </div>
+    `;
+  }
+
+  // Diagram
+  function nodeSvg(id, x, y, title, sub, when){
+    return `
+      <g data-node="${id}" filter="url(#shadow)">
+        <rect x="${x}" y="${y}" rx="16" width="230" height="92" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.12)"/>
+        <rect x="${x}" y="${y}" rx="16" width="230" height="5" fill="url(#gBrand)" opacity="0.9"/>
+        <text x="${x+14}" y="${y+30}" fill="rgba(255,255,255,0.92)" font-size="13" font-weight="700">${title}</text>
+        <text x="${x+14}" y="${y+52}" fill="rgba(255,255,255,0.62)" font-size="11">${sub}</text>
+        <text x="${x+14}" y="${y+74}" fill="rgba(255,255,255,0.45)" font-size="11">${when}</text>
+      </g>
+    `;
+  }
+
+  function renderDiagram(){
+    const host = $("#diagramBox");
+    host.innerHTML = "";
+
+    const svgWrap = document.createElement("div");
+    svgWrap.innerHTML = `
+      <svg width="1200" height="520" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gBrand" x1="0" x2="1">
+            <stop offset="0" stop-color="#74c0fc"/>
+            <stop offset="1" stop-color="#b197fc"/>
+          </linearGradient>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+          </filter>
+        </defs>
+
+        <rect x="20" y="30" width="1160" height="460" rx="18" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.10)"/>
+        <text x="46" y="64" fill="rgba(255,255,255,0.65)" font-size="12" font-weight="700">FLOW</text>
+
+        <path d="M180 170 C 290 170, 330 170, 440 170" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+        <path d="M620 170 C 730 170, 770 170, 880 170" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+        <path d="M880 210 C 880 290, 880 300, 880 360" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+        <path d="M880 360 C 760 360, 700 360, 580 360" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+
+        ${nodeSvg("raci", 60, 130, "RACI", "Ownership + calendar backbone", "Phase 0")}
+        ${nodeSvg("por", 320, 130, "Plan of Record", "Live links + phase plan", "Phase 0")}
+        ${nodeSvg("execution", 560, 130, "Execution Tracker", "Daily evidence + outputs", "Day 1")}
+        ${nodeSvg("confusion", 820, 130, "Confusion Log", "Learning gaps + system holes", "Day 1")}
+        ${nodeSvg("gates", 980, 300, "Gate Reviews", "Decisions + autonomy map", "Day 5–7")}
+        ${nodeSvg("trainingPipeline", 540, 320, "Training Pipeline", "Fathom → Drive → Juma", "Day 1")}
+
+        <text x="46" y="470" fill="rgba(255,255,255,0.55)" font-size="12">
+          Rule: onboarding is real only if evidence exists, decisions are written, and PoR is updated.
+        </text>
+      </svg>
+    `;
+    host.appendChild(svgWrap);
+
+    host.querySelectorAll("[data-node]").forEach(el => {
+      el.style.cursor = "pointer";
+      el.addEventListener("click", () => focusArtifact(el.getAttribute("data-node")));
+    });
+
+    $("#svgHint").textContent = "Tip: click any node to jump to the matching artifact and auto-expand it.";
+  }
+
+  function focusArtifact(id){
+    setView("view_map");
+    const block = $(`[data-artifact="${id}"]`);
+    if(!block) return;
+    block.querySelector(".drawer")?.classList.add("show");
+    block.scrollIntoView({behavior:"smooth", block:"center"});
+    block.style.outline = "2px solid rgba(116,192,252,0.35)";
+    block.style.boxShadow = "0 0 0 6px rgba(116,192,252,0.10)";
+    setTimeout(() => {
+      block.style.outline = "";
+      block.style.boxShadow = "";
+    }, 1400);
+  }
+
+  // Search
+  function applySearch(){
+    const q = $("#search").value.trim().toLowerCase();
+    $$(".block").forEach(b => {
+      if(!q){ b.style.display=""; return; }
+      const hay = (b.dataset.search || "").toLowerCase();
+      b.style.display = hay.includes(q) ? "" : "none";
+    });
+  }
+  $("#search").addEventListener("input", applySearch);
+
+  // Role focus highlight
+  function highlightRole(roleId){
+    const role = DATA.roles.find(r => r.id === roleId);
+    $("#focusBadge").textContent = `Focus: ${role ? role.name : "None"}`;
+
+    const all = $$(".block");
+    all.forEach(b => { b.style.opacity = "0.40"; b.style.filter = "grayscale(0.15)"; });
+
+    const used = new Set(role?.uses || []);
+    all.forEach(b => {
+      const id = b.dataset.artifact;
+      if(id && used.has(id)){
+        b.style.opacity = "1";
+        b.style.filter = "none";
+      }
+    });
+  }
+  $("#btnFocusRole").addEventListener("click", () => highlightRole(roleSelect.value));
+  $("#btnClearFocus").addEventListener("click", () => {
+    $("#focusBadge").textContent = "Focus: None";
+    $$(".block").forEach(b => { b.style.opacity=""; b.style.filter=""; });
+  });
+
+  // Expand/collapse
+  $("#btnExpandAll").addEventListener("click", () => $$(".drawer").forEach(d => d.classList.add("show")));
+  $("#btnCollapseAll").addEventListener("click", () => $$(".drawer").forEach(d => d.classList.remove("show")));
+
+  // Init
+  function init(){
+    renderEscalations();
+    renderArtifacts();
+    renderPhases();
+    renderRoles();
+    renderLinks();
+    renderDiagram();
+    applySearch();
+
+    roleSelect.addEventListener("change", () => {
+      renderRoles();
+    });
+  }
+  init();
+</script>
+
+</body>
+</html>
